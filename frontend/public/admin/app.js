@@ -10,7 +10,7 @@
 	/* ---------- Langue ---------- */
 	var T = {
 		fr: {
-			loginSub: 'Espace du barbier', user: 'Identifiant', pass: 'Mot de passe', signIn: 'Se connecter',
+			loginSub: 'Espace du barbier', user: 'Identifiant ou e-mail', pass: 'Mot de passe', signIn: 'Se connecter',
 			next: 'À venir', past: 'Historique', walkTitle: 'Client au salon',
 			walkSub: 'Client venu sans rendez-vous : la coupe compte tout de suite sur sa carte fidélité.',
 			service: 'Service', phone: 'Téléphone', nameOpt: 'Prénom (facultatif)', cutDone: 'Coupe faite',
@@ -30,12 +30,12 @@
 			waMsg: function (b) { return 'Bonjour ' + b.name + ', ici Tchikou Barber. Votre rendez-vous du ' + b.dateTxt + ' à ' + b.time + ' est confirmé. À bientôt !'; },
 			svcName: 'Nom', price: 'Prix (DH)', dur: 'Durée (min)', visible: 'Visible', loy: 'Fidélité', del: 'Supprimer',
 			delQ: 'Supprimer ce service ?', saved: 'Enregistré ✔', err: 'Erreur, réessaie.',
-			net: 'Pas de connexion internet.', badLogin: 'Identifiant ou mot de passe incorrect.',
+			net: 'Pas de connexion internet.', badLogin: 'Identifiant (ou e-mail) ou mot de passe incorrect.', locked: 'Trop de tentatives. Réessaie dans 15 minutes.', noRole: "Ce compte n'a pas accès à l'espace barbier.",
 			expired: 'Session expirée, reconnecte-toi.', walkOk: function (s, g) { return 'Enregistré ✔ Carte : ' + s + '/' + g; },
 			walkFree: 'Enregistré ✔ Cette coupe est offerte 🎁', logoutQ: 'Se déconnecter ?', logout: 'Sortir', newSvc: 'Nouveau service', freeNext: 'prochaine offerte'
 		},
 		ar: {
-			loginSub: 'فضاء الحلاق', user: 'اسم المستخدم', pass: 'كلمة السر', signIn: 'دخول',
+			loginSub: 'فضاء الحلاق', user: 'اسم المستخدم ولا الإيميل', pass: 'كلمة السر', signIn: 'دخول',
 			next: 'المواعيد الجاية', past: 'السجل', walkTitle: 'زبون فالمحل',
 			walkSub: 'زبون جا بلا موعد: الحسانة كتحسب ليه دغيا فبطاقة الوفاء.',
 			service: 'الخدمة', phone: 'رقم الهاتف', nameOpt: 'الاسم (اختياري)', cutDone: 'تسالات الحسانة',
@@ -55,7 +55,7 @@
 			waMsg: function (b) { return 'السلام ' + b.name + '، معاك Tchikou Barber. الموعد ديالك نهار ' + b.dateTxt + ' مع ' + b.time + ' مأكد. مرحبا بيك!'; },
 			svcName: 'الاسم', price: 'الثمن (درهم)', dur: 'المدة (دقيقة)', visible: 'باين', loy: 'الوفاء', del: 'حيد',
 			delQ: 'واش تحيد هاد الخدمة؟', saved: 'تسجل ✔', err: 'وقع مشكل، عاود.',
-			net: 'ما كاينش الأنترنت.', badLogin: 'اسم المستخدم ولا كلمة السر غالطين.',
+			net: 'ما كاينش الأنترنت.', badLogin: 'اسم المستخدم (ولا الإيميل) ولا كلمة السر غالطين.', locked: 'بزاف ديال المحاولات. عاود من بعد 15 دقيقة.', noRole: 'هاد الحساب ما عندوش الحق فالتطبيق.',
 			expired: 'سالات الجلسة، دخل من جديد.', walkOk: function (s, g) { return 'تسجل ✔ البطاقة: ' + s + '/' + g; },
 			walkFree: 'تسجل ✔ هاد الحسانة فابور 🎁', logoutQ: 'واش تخرج؟', logout: 'خروج', newSvc: 'خدمة جديدة', freeNext: 'الجاية فابور'
 		}
@@ -93,10 +93,11 @@
 			.catch(function () { throw new Error(t('net')); })
 			.then(function (r) {
 				return r.json().catch(function () { return {}; }).then(function (j) {
-					if (r.status === 401 || r.status === 403) {
-						if (path !== 'app/login') { logoutLocal(t('expired')); }
-						throw new Error(path === 'app/login' ? (lang === 'ar' ? t('badLogin') : (j.message || t('badLogin'))) : t('expired'));
+					if (path === 'app/login' && !r.ok) {
+						var k = { locked: 'locked', rate: 'locked', role: 'noRole' }[j.code] || 'badLogin';
+						throw new Error(lang === 'ar' || !j.message ? t(k) : j.message);
 					}
+					if (r.status === 401 || r.status === 403) { logoutLocal(t('expired')); throw new Error(t('expired')); }
 					if (!r.ok) throw new Error(lang === 'ar' ? t('err') : (j.message || t('err')));
 					return j;
 				});

@@ -89,12 +89,26 @@ add_action(
 				'methods'             => 'POST',
 				'permission_callback' => '__return_true',
 				'callback'            => function ( WP_REST_Request $r ) {
-					if ( ! tb_rate_ok( 'applogin', 10 ) ) {
+					if ( ! tb_rate_ok( 'applogin', 20 ) ) {
 						return new WP_Error( 'rate', 'Trop de tentatives. Réessaie dans une heure.', array( 'status' => 429 ) );
 					}
-					$user = wp_authenticate( sanitize_user( (string) $r['username'] ), (string) $r['password'] );
-					if ( is_wp_error( $user ) || ! user_can( $user, 'tb_manage' ) ) {
+					$login = trim( (string) $r['username'] );
+					// Accepte l'identifiant OU l'adresse e-mail.
+					if ( is_email( $login ) ) {
+						$by_mail = get_user_by( 'email', $login );
+						if ( $by_mail ) {
+							$login = $by_mail->user_login;
+						}
+					}
+					$user = wp_authenticate( sanitize_user( $login ), (string) $r['password'] );
+					if ( is_wp_error( $user ) ) {
+						if ( 'tb_locked' === $user->get_error_code() ) {
+							return new WP_Error( 'locked', 'Trop de tentatives. Réessaie dans 15 minutes.', array( 'status' => 429 ) );
+						}
 						return new WP_Error( 'login', 'Identifiant ou mot de passe incorrect.', array( 'status' => 401 ) );
+					}
+					if ( ! user_can( $user, 'tb_manage' ) ) {
+						return new WP_Error( 'role', 'Ce compte n\'a pas accès à l\'espace barbier.', array( 'status' => 403 ) );
 					}
 					return tb_nocache(
 						array(
@@ -103,6 +117,19 @@ add_action(
 							'admin' => user_can( $user, 'manage_options' ),
 						)
 					);
+				},
+			)
+		);
+
+		/* Diagnostic : l'en-tête X-TB-Token arrive-t-il jusqu'à WordPress ? */
+		register_rest_route(
+			$ns,
+			'/app/ping',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => function ( WP_REST_Request $r ) {
+					return tb_nocache( array( 'header' => '' !== (string) $r->get_header( 'x_tb_token' ) ) );
 				},
 			)
 		);

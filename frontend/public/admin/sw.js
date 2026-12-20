@@ -1,6 +1,6 @@
 /* Service worker de l'appli barbier : garde l'interface pour l'ouvrir vite.
    Les données (API WordPress) ne sont jamais mises en cache. */
-const CACHE = 'tb-pro-v1';
+const CACHE = 'tb-pro-v2';
 const SHELL = ['/admin/', '/admin/app.css', '/admin/app.js', '/admin/icon-192.png', '/logo.png'];
 
 self.addEventListener('install', (e) => {
