@@ -1,0 +1,23 @@
+.tb-wrap{max-width:900px}
+.tb-tabs a{display:inline-block;padding:8px 14px;margin-right:6px;border-radius:8px;background:#fff;border:1px solid #ccd;text-decoration:none;font-weight:600}
+.tb-tabs a.on{background:#d7263d;color:#fff;border-color:#d7263d}
+.tb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tb-card{background:#fff;border:1px solid #dcdce4;border-left:6px solid #2f5bd3;border-radius:10px;padding:14px;font-size:14px;display:grid;gap:4px}
+.tb-card.tb-pending{border-left-color:#d7263d}.tb-card.tb-done{border-left-color:#2a9d5c}.tb-card.tb-cancelled{opacity:.6}
+.tb-when{font-size:18px;font-weight:700}
+.tb-badge{color:#555}
+.tb-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tb-actions .button{min-height:40px}
+.tb-danger{color:#b3261e!important;border-color:#b3261e!important}
+.tb-form{display:grid;gap:14px;max-width:420px}
+.tb-form label{display:grid;gap:4px;font-weight:600}
+.tb-form input:not([type=checkbox]),.tb-form select{min-height:44px;font-size:16px}
+.tb-wrap input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0}
+.tb-form fieldset{border:1px solid #ccd;border-radius:8px;padding:10px}
+.tb-check{display:inline-flex!important;align-items:center;gap:6px;font-weight:400!important;margin-right:12px}
+.tb-svc-list{display:grid;gap:10px}
+.tb-svc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff;border:1px solid #dcdce4;border-radius:10px;padding:12px}
+.tb-svc label{display:grid;gap:4px;font-weight:600}
+.tb-svc .tb-wide{flex:1 1 220px}
+.tb-svc input[type=number]{width:100px}
+.tb-svc input:not([type=checkbox]){min-height:40px}
