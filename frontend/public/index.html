@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tchikou Barber – Barber shop à Oued Fès, Fès | تشيكو باربر</title>
-<meta name="description" content="Tchikou Barber, barber shop à Oued Fès (Fès) : dégradés, barbe, soins visage et kératine. Réserve ton créneau en ligne. 5 coupes = la 6e offerte.">
+<meta name="description" content="Tchikou Barber, barber shop à Oued Fès (Fès) : dégradés, barbe, soins visage et kératine. Réserve ton créneau en ligne. 5 coupes = la 6e offerte. حلاق في واد فاس، احجز موعدك أونلاين.">
 <meta name="theme-color" content="#0f0f12">
 <meta property="og:title" content="Tchikou Barber – تشيكو باربر">
 <meta property="og:description" content="Réserve ta coupe en ligne à Oued Fès. 5 coupes = la 6e offerte.">
@@ -12,34 +12,37 @@
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;600&family=Aref+Ruqaa:wght@700&display=swap">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;600&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="tb">
-	<div class="tb-announce"><span>5 coupes = la 6e offerte · réserve en ligne en 30 secondes</span></div>
+	<div class="tb-announce"><span data-i18n="announce">5 coupes = la 6e offerte · réserve en ligne en 30 secondes</span></div>
 
 	<header id="tb-top" class="tb-hero" style="--tb-logo:url(/logo.png)">
 		<nav class="tb-nav">
 			<a class="tb-brand" href="#tb-top"><img src="/logo.png" alt="" width="40" height="40"><span class="tb-bname">Tchikou <b>Barber</b></span><span class="tb-ar tb-bar" lang="ar">تشيكو باربر</span></a>
 			<div class="tb-links">
-				<a href="#tb-services">Services</a>
-				<a href="#tb-fidelite">Fidélité</a>
-				<a href="#tb-contact">Contact</a>
-				<a class="tb-navcta" href="#tb-reserver">Réserver</a>
+				<a href="#tb-services" data-i18n="navServices">Services</a>
+				<a href="#tb-fidelite" data-i18n="navLoyalty">Fidélité</a>
+				<a href="#tb-contact" data-i18n="navContact">Contact</a>
+				<button type="button" class="tb-lang" id="tb-lang" aria-label="Changer de langue">عربي</button>
+				<a class="tb-navcta" href="#tb-reserver" data-i18n="navBook">Réserver</a>
 			</div>
 		</nav>
 		<div class="tb-in tb-hero-in">
-			<p class="tb-chip"><i></i> Barber shop à <span data-f="address">Oued Fès, Fès</span></p>
-			<h1>Ta coupe,<br><span class="tb-accent">ton style,</span><br>sans attendre.</h1>
-			<p class="tb-lead">Dégradés, barbe, soins visage et kératine. Choisis ton créneau en ligne et viens directement, ou écris-nous sur WhatsApp. <strong>La qualité d'un grand salon, les prix du quartier.</strong></p>
+			<img class="tb-hero-logo" src="/logo.png" alt="Logo Tchikou Barber" width="180" height="180">
+			<p class="tb-chip"><i></i> <span data-i18n="chip">Barber shop à</span> <span data-f="address">Oued Fès, Fès</span></p>
+			<h1><span data-i18n="h1a">Ta coupe,</span><br><span class="tb-accent" data-i18n="h1b">ton style,</span><br><span data-i18n="h1c">sans attendre.</span></h1>
+			<p class="tb-lead"><span data-i18n="lead">Dégradés, barbe, soins visage et kératine. Choisis ton créneau en ligne et viens directement, ou écris-nous sur WhatsApp.</span> <strong data-i18n="leadStrong">La qualité d'un grand salon, les prix du quartier.</strong></p>
 			<div class="tb-row">
-				<a class="tb-btn tb-red" href="#tb-reserver">Réserver mon créneau</a>
-				<a class="tb-btn tb-glass" href="#tb-services">Voir les prix</a>
+				<a class="tb-btn tb-red" href="#tb-reserver" data-i18n="ctaBook">Réserver mon créneau</a>
+				<a class="tb-btn tb-glass" href="#tb-services" data-i18n="ctaPrices">Voir les prix</a>
 			</div>
 			<div class="tb-stats">
-				<div><b data-f="min">dès 10 DH</b><span>la prestation</span></div>
-				<div><b>6e coupe offerte</b><span>carte fidélité</span></div>
+				<div><b data-f="min">dès 10 DH</b><span data-i18n="statPrice">la prestation</span></div>
+				<div><b data-i18n="statFree">6e coupe offerte</b><span data-i18n="statCard">carte fidélité</span></div>
 				<div><b data-f="hoursShort">10h–22h</b><span>darija · français · <span lang="ar">عربية</span></span></div>
 			</div>
 		</div>
@@ -51,8 +54,8 @@
 		<div class="tb-bigword" aria-hidden="true">FADE</div>
 		<div class="tb-in">
 			<div class="tb-uhead">
-				<div><p class="tb-soft">Glisse pour changer d'univers</p><h2 class="tb-utitle">Dégradé</h2></div>
-				<div class="tb-row"><button type="button" class="tb-arrow" data-dir="-1" aria-label="Précédent">&#8592;</button><button type="button" class="tb-arrow tb-on" data-dir="1" aria-label="Suivant">&#8594;</button></div>
+				<div><p class="tb-soft" data-i18n="swipe">Glisse pour changer d'univers</p><h2 class="tb-utitle">Dégradé</h2></div>
+				<div class="tb-row tb-arrows"><button type="button" class="tb-arrow" data-dir="-1" aria-label="Précédent">&#8592;</button><button type="button" class="tb-arrow tb-on" data-dir="1" aria-label="Suivant">&#8594;</button></div>
 			</div>
 			<div class="tb-track" id="tb-track"></div>
 		</div>
@@ -62,10 +65,10 @@
 		<div class="tb-in tb-pad">
 			<div class="tb-head">
 				<p class="tb-ar tb-label" lang="ar">الخدمات</p>
-				<h2>Tous nos services, <span class="tb-blue-t">un seul fauteuil.</span></h2>
-				<p class="tb-sub">Prix affichés, sans surprise. Choisis un service et réserve directement.</p>
+				<h2><span data-i18n="servTitle">Tous nos services,</span> <span class="tb-blue-t" data-i18n="servTitle2">un seul fauteuil.</span></h2>
+				<p class="tb-sub" data-i18n="servSub">Prix affichés, sans surprise. Choisis un service et réserve directement.</p>
 			</div>
-			<div class="tb-grid" id="tb-grid"><p class="tb-sub">Chargement des prix…</p></div>
+			<div class="tb-grid" id="tb-grid"><p class="tb-sub" data-i18n="loading">Chargement des prix…</p></div>
 		</div>
 	</section>
 
@@ -73,25 +76,25 @@
 		<div class="tb-in tb-pad tb-split">
 			<div>
 				<p class="tb-ar tb-label tb-light-l" lang="ar">بطاقة الوفاء</p>
-				<h2>5 coupes = la 6e offerte</h2>
-				<p>Ta carte fidélité est liée à ton numéro de téléphone. Pas d'appli, pas de carte à perdre.</p>
+				<h2 data-i18n="loyTitle">5 coupes = la 6e offerte</h2>
+				<p data-i18n="loyText">Ta carte fidélité est liée à ton numéro de téléphone. Pas d'appli, pas de carte à perdre.</p>
 				<form class="tb-loyal tb-row">
-					<label class="tb-sr" for="tb-lphone">Ton numéro</label>
+					<label class="tb-sr" for="tb-lphone" data-i18n="yourPhone">Ton numéro</label>
 					<input id="tb-lphone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" required>
-					<button type="submit" class="tb-btn tb-dark">Voir ma carte</button>
+					<button type="submit" class="tb-btn tb-dark" data-i18n="seeCard">Voir ma carte</button>
 				</form>
 				<p class="tb-lmsg" aria-live="polite"></p>
 			</div>
 			<div class="tb-stamps" aria-hidden="true">
-				<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="tb-gift">6e</span>
+				<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="tb-gift">6</span>
 			</div>
 		</div>
 	</section>
 
 	<section class="tb-in tb-pad tb-split" id="tb-insta">
-		<div><p class="tb-ar tb-label" lang="ar">أعمالنا</p><h2>Toutes nos coupes sont sur Instagram</h2><p class="tb-mute">Dégradés, barbes, avant/après : les dernières réalisations sont postées chaque semaine.</p></div>
+		<div><p class="tb-ar tb-label" lang="ar">أعمالنا</p><h2 data-i18n="instaTitle">Toutes nos coupes sont sur Instagram</h2><p class="tb-mute" data-i18n="instaText">Dégradés, barbes, avant/après : les dernières réalisations sont postées chaque semaine.</p></div>
 		<div class="tb-row">
-			<a class="tb-btn tb-red" data-link="instagram" href="https://www.instagram.com/barbero_tchiikouu/" target="_blank" rel="noopener">Voir sur Instagram</a>
+			<a class="tb-btn tb-red" data-link="instagram" href="https://www.instagram.com/barbero_tchiikouu/" target="_blank" rel="noopener" data-i18n="instaBtn">Voir sur Instagram</a>
 			<a class="tb-btn tb-ghost" data-link="tiktok" href="https://www.tiktok.com/@tchikou_barber" target="_blank" rel="noopener">TikTok</a>
 		</div>
 	</section>
@@ -100,19 +103,19 @@
 		<div class="tb-in tb-pad tb-split tb-top">
 			<div>
 				<p class="tb-ar tb-label tb-light-l" lang="ar">احجز موعدك</p>
-				<h2>Réserve ton créneau</h2>
-				<p class="tb-mute">Seuls les horaires libres sont proposés. Le salon te confirme sur WhatsApp.</p>
+				<h2 data-i18n="bookTitle">Réserve ton créneau</h2>
+				<p class="tb-mute" data-i18n="bookText">Seuls les horaires libres sont proposés. Le salon te confirme sur WhatsApp.</p>
 			</div>
 			<form class="tb-book">
-				<label>1. Service<select name="service" required>
-					<option value="">Choisis un service</option>
+				<label><span data-i18n="f1">1. Service</span><select name="service" required>
+					<option value="" data-i18n="chooseService">Choisis un service</option>
 				</select></label>
-				<label>2. Jour<input type="date" name="date" required></label>
-				<fieldset><legend>3. Heure</legend><div class="tb-slots"><p class="tb-mute">Choisis d'abord un service et un jour.</p></div></fieldset>
-				<label>4. Prénom<input type="text" name="name" maxlength="60" autocomplete="given-name" required></label>
-				<label>5. Téléphone<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+				<label><span data-i18n="f2">2. Jour</span><input type="date" name="date" required></label>
+				<fieldset><legend data-i18n="f3">3. Heure</legend><div class="tb-slots"><p class="tb-mute" data-i18n="pickFirst">Choisis d'abord un service et un jour.</p></div></fieldset>
+				<label><span data-i18n="f4">4. Prénom</span><input type="text" name="name" maxlength="60" autocomplete="given-name" required></label>
+				<label><span data-i18n="f5">5. Téléphone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
 				<label class="tb-hp" aria-hidden="true">Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-				<button type="submit" class="tb-btn tb-red">Confirmer ma réservation</button>
+				<button type="submit" class="tb-btn tb-red" data-i18n="confirm">Confirmer ma réservation</button>
 				<p class="tb-bmsg" aria-live="polite"></p>
 			</form>
 		</div>
@@ -121,16 +124,16 @@
 	<section id="tb-contact" class="tb-in tb-pad tb-split">
 		<div>
 			<p class="tb-ar tb-label" lang="ar">العنوان</p>
-			<h2>Nous trouver</h2>
-			<p><strong>Adresse :</strong> <span data-f="address">Oued Fès, Fès</span></p>
-			<p><strong>Horaires :</strong> <span data-f="hours">Tous les jours 10h – 22h</span></p>
-			<p data-link="maps" hidden><a href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+			<h2 data-i18n="findUs">Nous trouver</h2>
+			<p><strong data-i18n="addrL">Adresse :</strong> <span data-f="address">Oued Fès, Fès</span></p>
+			<p><strong data-i18n="hoursL">Horaires :</strong> <span data-f="hours">Tous les jours 10h – 22h</span></p>
+			<p data-link="maps" hidden><a href="#" target="_blank" rel="noopener" data-i18n="maps">Ouvrir dans Google Maps</a></p>
 		</div>
-		<a class="tb-btn tb-green" data-link="wa" href="#tb-contact">Écrire sur WhatsApp</a>
+		<a class="tb-btn tb-green" data-link="wa" href="#tb-contact" data-i18n="waBtn">Écrire sur WhatsApp</a>
 	</section>
 
-	<footer><div class="tb-pole tb-thin"></div><div class="tb-in tb-foot">© <span id="tb-year">2026</span> Tchikou Barber · <span lang="ar">تشيكو باربر</span></div></footer>
-	<a class="tb-wa" data-link="wa" href="#tb-contact" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg> Écris-nous</a>
+	<footer><div class="tb-pole tb-thin"></div><div class="tb-in tb-foot">© <span id="tb-year">2026</span> Tchikou Barber · <span lang="ar">تشيكو باربر</span> · <span data-i18n="credit">Photos d'illustration : Unsplash</span></div></footer>
+	<a class="tb-wa" data-link="wa" href="#tb-contact" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg> <span data-i18n="waFloat">Écris-nous</span></a>
 </div>
 <script src="/config.js"></script>
 <script src="/site.js"></script>

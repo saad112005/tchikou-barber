@@ -8,7 +8,8 @@ Site du barber shop **Tchikou Barber** (Oued Fès, Fès) : prix, réservation en
 ## Organisation
 
 ```
-frontend/   → page publique, servie par Vercel (HTML + CSS + JS, sans build)
+frontend/   → page publique (FR + AR), servie par Vercel (HTML + CSS + JS, sans build)
+frontend/api/book.js → fonction Vercel : envoie la réservation à WordPress et prévient le barbier (ntfy)
 backend/    → plugin WordPress « tchikou-barber » (données, réservations, fidélité, admin du barbier)
 docs/       → logo en grand format
 ```
@@ -39,6 +40,13 @@ Réglages → Général → Fuseau horaire : **Casablanca**.
 
 **Frontend** : importer le repo dans Vercel avec *Root Directory* = `frontend` (aucune commande de build).
 Si l'adresse du WordPress change, modifier la ligne `destination` dans `frontend/vercel.json`.
+
+### Notification au barbier
+
+À chaque réservation, `frontend/api/book.js` envoie une notification gratuite via [ntfy](https://ntfy.sh).
+Le barbier installe l'appli **ntfy** (Android / iPhone) et s'abonne au canal dont le nom est dans la variable Vercel `NTFY_TOPIC` (jamais dans le code).
+
+Variables Vercel : `NTFY_TOPIC`, `WP_URL`.
 
 ## Sécurité
 
