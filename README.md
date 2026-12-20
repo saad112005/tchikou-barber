@@ -3,7 +3,7 @@
 Site du barber shop **Tchikou Barber** (Oued Fès, Fès) : prix, réservation en ligne et carte fidélité (5 coupes = la 6e offerte).
 
 - Site public : https://tchikou-barber.vercel.app
-- Espace barbier : wp-admin du WordPress (menu « Tchikou Barber »)
+- Espace barbier : appli **Tchikou Pro** sur https://tchikou-barber.vercel.app/admin (installable sur le téléphone), wp-admin reste disponible en secours
 
 ## Organisation
 
@@ -31,7 +31,9 @@ Client (téléphone)  →  Vercel (frontend)  →  /wp?rest_route=/tb/v1/...  �
 | POST | `tb/v1/book` | nouvelle réservation (limite 5/h par IP, 2 RDV à venir max par numéro, champ piège anti-robot) |
 | POST | `tb/v1/loyalty` | nombre de coupes sur la carte fidélité |
 
-Tout le reste (confirmer, « coupe faite », client au salon, prix, horaires) se fait dans wp-admin, avec le rôle **Barbier** qui n'a accès qu'au menu du salon.
+Tout le reste (confirmer, « coupe faite », client au salon, prix, horaires) se fait dans l'appli **Tchikou Pro** (`frontend/public/admin/`, PWA FR/AR).
+Connexion avec le compte WordPress (rôle **Barbier** ou admin) : le plugin renvoie un jeton aléatoire (stocké haché côté WordPress, valable 30 jours) que l'appli envoie dans l'en-tête `X-TB-Token`. Routes : `tb/v1/app/*` (`includes/app-api.php`). Aucun secret dans le code.
+Installer : ouvrir /admin dans Chrome (Android) ou Safari (iPhone) → « Ajouter à l'écran d'accueil ».
 
 ## Installer
 
