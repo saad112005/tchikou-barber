@@ -104,11 +104,12 @@
 
 	/* Les 5 cartes « univers » : [FR, AR, grand mot, sous-titre FR, sous-titre AR, prix, couleur carte, fond, texte, photo] */
 	var UNIVERS = [
-		['Dégradé', 'ديغرادي', 'FADE', 'Coupe signature', 'الحسانة ديالنا', 30, '#c81e34', '#5c0f1a', '#fff', P.fade],
-		['Barbe', 'اللحية', 'BEARD', 'Taille + contours', 'تقادة + كونتور', 20, '#2349b8', '#11255e', '#fff', P.beard],
-		['Soin visage', 'عناية بالوجه', 'GLOW', 'Masque noir', 'ماسك كحل', 100, '#ffffff', '#3a3a46', '#141418', P.mask],
-		['Kératine', 'كيراتين', 'SHINE', 'Cheveux lisses et brillants', 'شعر ملس وكيلمع', 200, '#8f1424', '#3d0a12', '#fff', P.iron],
-		['Pack 3ris', 'باك العرس', '3RIS', 'Coupe, barbe et soin', 'حسانة، لحية وعناية', 120, '#1d1d24', '#0f0f12', '#fff', P.razor]
+		// [titre FR, titre AR, grand mot, sous-titre FR, sous-titre AR, id du service (prix lu dans WordPress), couleurs…, photo]
+		['Dégradé', 'ديغرادي', 'FADE', 'Coupe signature', 'الحسانة ديالنا', 's1', '#c81e34', '#5c0f1a', '#fff', P.fade],
+		['Barbe', 'اللحية', 'BEARD', 'Taille + contours', 'تقادة + كونتور', 's3', '#2349b8', '#11255e', '#fff', P.beard],
+		['Soin visage', 'عناية بالوجه', 'GLOW', 'Masque noir', 'ماسك كحل', 's10', '#ffffff', '#3a3a46', '#141418', P.mask],
+		['Kératine', 'كيراتين', 'SHINE', 'Cheveux lisses et brillants', 'شعر ملس وكيلمع', 's13', '#8f1424', '#3d0a12', '#fff', P.iron],
+		['Pack 3ris', 'باك العرس', '3RIS', 'Coupe, barbe et soin', 'حسانة، لحية وعناية', 's11', '#1d1d24', '#0f0f12', '#fff', P.razor]
 	];
 	var TOPS = ['#d7263d', '#2f5bd3', '#0f0f12'];
 
@@ -230,7 +231,8 @@
 			pic.appendChild(img);
 			var line = el('span', 'tb-uline');
 			line.appendChild(el('strong', '', title));
-			line.appendChild(el('em', '', u[5] + ' DH'));
+			var svc = services.filter(function (s) { return s.id === u[5]; })[0];
+			if (svc) { line.appendChild(el('em', '', svc.price + ' DH')); }
 			b.appendChild(pic);
 			b.appendChild(el('span', 'tb-usub', lang === 'ar' ? u[4] : u[3]));
 			b.appendChild(line);

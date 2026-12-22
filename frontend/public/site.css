@@ -122,9 +122,10 @@ html{scroll-behavior:smooth}body{margin:0;background:#0f0f12}
 @media (prefers-reduced-motion:reduce){.tb-marquee div{animation:none}.tb-univers,.tb-ucard,.tb-btn{transition:none}.tb-ucard.tb-active{transform:none;outline:3px solid #fff}}
 
 /* Logo dans l'en-tête sur téléphone (sur ordinateur il est en grand à droite) */
-.tb-hero-logo{display:none;width:150px;height:150px;margin:0 0 18px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.tb-hero-logo{display:none;width:min(300px,80vw);height:auto;margin:0 0 18px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.tb-wlogo{display:block;height:46px;width:auto}
 @media (max-width:900px){.tb-hero:not(.tb-has-photo) .tb-hero-logo{display:block}.tb-hero-in{padding-block:32px 56px}}
-.tb-has-photo .tb-hero-logo{display:block;width:110px;height:110px}
+.tb-has-photo .tb-hero-logo{display:block;width:min(240px,70vw);height:auto}
 
 /* Bouton de langue */
 .tb-lang{font:700 15px Cairo,Inter,sans-serif;background:#16161c;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
